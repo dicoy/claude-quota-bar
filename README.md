@@ -1,8 +1,21 @@
-# Quota Bar
+# osomtech Claude Code plugins
+
+This repo is the `osomtech` marketplace: a collection of Claude Code
+plugins, each living in its own directory under `plugins/`. Add the
+marketplace once, then install any plugin from it:
+
+```
+/plugin marketplace add dicoy/osomtech
+/plugin install <plugin-name>@osomtech
+```
+
+## quota-bar
 
 A Claude Code status line showing how much of your 5-hour and 7-day usage
 quota is left, with a countdown to the next reset. Requires a Claude.ai
 Pro or Max subscription (the rate limit data isn't available otherwise).
+
+![quota-bar status line showing 5h 56% and 7d 10% used, resetting in 0h7m](plugins/quota-bar/assets/screenshot.png)
 
 ```
 [▀▀▀░░░░░░░] 5h 30% · 7d 17% (resets 3h12m)
@@ -20,10 +33,10 @@ By default both windows show. To show only one, add `--show=five` or
 5h [███░░░░░░░] 30% (resets 3h12m)
 ```
 
-## Install
+### Install
 
 ```
-/plugin install quota-bar
+/plugin install quota-bar@osomtech
 ```
 
 On first session start after install, Claude Code will offer to wire it up
@@ -33,7 +46,7 @@ for you — a plugin can't register the main status line itself (only one
 confirming with you, adds the entry itself. If you'd rather do it by hand,
 see below.
 
-## Manual setup
+### Manual setup
 
 Add to `~/.claude/settings.json`:
 
@@ -50,6 +63,6 @@ Add to `~/.claude/settings.json`:
 Replace `<plugin-root>` with this plugin's installed path (shown in the
 reminder message, or via `claude plugin details quota-bar`).
 
-## Requirements
+### Requirements
 
 - `jq`

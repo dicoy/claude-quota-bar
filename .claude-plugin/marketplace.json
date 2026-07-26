@@ -1,13 +1,13 @@
 {
-  "name": "claude-quota-bar",
+  "name": "osomtech",
   "owner": {
     "name": "dicoy"
   },
-  "description": "Marketplace for the quota-bar Claude Code status line plugin",
+  "description": "osomtech's Claude Code plugin marketplace",
   "plugins": [
     {
       "name": "quota-bar",
-      "source": "./",
+      "source": "./plugins/quota-bar",
       "description": "Status line showing how much of your 5-hour and 7-day Claude usage quota is left, with a countdown to reset."
     }
   ]

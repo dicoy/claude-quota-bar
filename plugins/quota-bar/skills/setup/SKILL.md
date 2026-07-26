@@ -27,5 +27,6 @@ The script lives at `${CLAUDE_PLUGIN_ROOT}/scripts/quota-statusline.sh`.
    - `jq` must be installed for the script to work.
    - The bar only renders data for Claude.ai Pro/Max subscribers, and only after the first API response in a session (that's when `rate_limits` first appears).
    - The change takes effect on the next session start.
+   - To get future updates, run `/plugin marketplace update osomtech`.
 
 Treat this like any other edit to the user's global config: show what's changing and get their go-ahead before writing, per standard practice for editing shared/config files.
