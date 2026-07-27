@@ -30,6 +30,7 @@ input=$(cat)
 five_pct=$(printf '%s' "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
 five_reset=$(printf '%s' "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
 week_pct=$(printf '%s' "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
+week_reset=$(printf '%s' "$input" | jq -r '.rate_limits.seven_day.resets_at // empty')
 
 want_five=false
 want_seven=false
@@ -102,13 +103,18 @@ make_bar_dual() {
 }
 
 format_countdown() {
-  local resets_at=$1 now diff h m
+  local resets_at=$1 now diff d h m
   now=$(date +%s)
   diff=$(( resets_at - now ))
   [ "$diff" -lt 0 ] && diff=0
-  h=$(( diff / 3600 ))
+  d=$(( diff / 86400 ))
+  h=$(( (diff % 86400) / 3600 ))
   m=$(( (diff % 3600) / 60 ))
-  printf '%dh%dm' "$h" "$m"
+  if [ "$d" -gt 0 ]; then
+    printf '%dd%dh' "$d" "$h"
+  else
+    printf '%dh%dm' "$h" "$m"
+  fi
 }
 
 out=""
@@ -119,9 +125,11 @@ if [ "$want_five" = true ] && [ "$want_seven" = true ]; then
   bar=$(make_bar_dual "$five_int" "$week_int")
   five_color="${ESC}[$(fg_code "$five_int")m"
   week_color="${ESC}[$(fg_code "$week_int")m"
-  countdown=""
-  [ -n "$five_reset" ] && countdown=" (resets $(format_countdown "$five_reset"))"
-  out="[${bar}] 5h ${five_color}${five_int}%${RESET} · 7d ${week_color}${week_int}%${RESET}${countdown}"
+  five_countdown=""
+  week_countdown=""
+  [ -n "$five_reset" ] && five_countdown=" (resets $(format_countdown "$five_reset"))"
+  [ -n "$week_reset" ] && week_countdown=" (resets $(format_countdown "$week_reset"))"
+  out="[${bar}] 5h ${five_color}${five_int}%${RESET}${five_countdown} · 7d ${week_color}${week_int}%${RESET}${week_countdown}"
 elif [ "$want_five" = true ]; then
   five_int=$(printf '%.0f' "$five_pct")
   bar=$(make_bar_single "$five_int")
@@ -133,7 +141,9 @@ elif [ "$want_seven" = true ]; then
   week_int=$(printf '%.0f' "$week_pct")
   bar=$(make_bar_single "$week_int")
   color="${ESC}[$(fg_code "$week_int")m"
-  out="7d ${color}[${bar}] ${week_int}%${RESET}"
+  countdown=""
+  [ -n "$week_reset" ] && countdown=" (resets $(format_countdown "$week_reset"))"
+  out="7d ${color}[${bar}] ${week_int}%${RESET}${countdown}"
 fi
 
 printf '%s\n' "$out"
