@@ -27,4 +27,4 @@ context="The quota-bar plugin was just installed but its statusLine script is no
 
 jq -n --arg msg "quota-bar: ask Claude to finish setup, or add this to ~/.claude/settings.json yourself -> \"statusLine\": {\"type\": \"command\", \"command\": \"${script_path}\", \"refreshInterval\": 30}" \
       --arg ctx "$context" \
-  '{systemMessage: $msg, additionalContext: $ctx}'
+  '{systemMessage: $msg, hookSpecificOutput: {hookEventName: "SessionStart", additionalContext: $ctx}}'
